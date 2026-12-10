@@ -9,6 +9,7 @@ export default defineConfig({
   integrations: [
     casoonPages({
       name: 'peakmark',
+      casoon: { path: '/tool-engineering/', label: 'Tool Engineering' },
       description:
         'Gate WebAssembly modules on size and memory against a baseline kept in the repository.',
       tagline: 'WebAssembly size and memory budgets',

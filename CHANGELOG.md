@@ -9,6 +9,7 @@ change the configuration, the baseline format or the output.
 ### Changed
 
 - **Pages:** the project site uses the current shared theme (0.27.0).
+- **Pages:** the footer links the matching CASOON service page.
 
 
 ## [0.2.0] - 2026-11-23
