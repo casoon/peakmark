@@ -8,7 +8,7 @@ change the configuration, the baseline format or the output.
 
 ### Changed
 
-- **Pages:** the project site uses the current shared theme (0.23.2).
+- **Pages:** the project site uses the current shared theme (0.27.0).
 
 
 ## [0.2.0] - 2026-11-23
