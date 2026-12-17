@@ -6,7 +6,14 @@ change the configuration, the baseline format or the output.
 
 ## [Unreleased]
 
+### Added
+
+- **Install:** installers for macOS and Linux (shell) and Windows (PowerShell) in every release; they verify the SHA-256 checksum and install into `~/.local/bin`. Details: [Installation](https://casoon.github.io/peakmark/docs/getting-started/installation/).
+- **Releases:** builds for Windows (x64 and arm64); signed build provenance covers every release file, including the installers and the SBOM.
+
 ### Changed
+
+- **Releases:** releases are built by dist. The archives are named `peakmark-<target>.tar.gz` without the version and hold a folder `peakmark-<target>/`; the combined checksum file is `sha256.sum` instead of `SHA256SUMS`, and the SBOM is `peakmark.cdx.xml` (CycloneDX XML) instead of a versioned JSON file with its own SBOM attestation. The npm package reads the new names.
 
 - **Pages:** the project site uses the current shared theme (0.27.0).
 - **Pages:** the footer links the matching CASOON service page.

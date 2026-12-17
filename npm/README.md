@@ -44,7 +44,7 @@ The configuration, `peakmark.toml`, is described in the
 The binaries in this package are the ones attached to the GitHub release of the
 same version of `casoon/peakmark`, built there by the release workflow, never on
 a developer machine. Before publishing, each archive is checked against the
-release's `SHA256SUMS` and its signed build provenance; the package itself is
+release's `sha256.sum` and its signed build provenance; the package itself is
 published from that workflow with npm provenance. To check the package:
 
 ```bash

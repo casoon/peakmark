@@ -12,9 +12,10 @@ const { targets, targetFor } = require('../bin/targets.js')
 const packageDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
 test('every target is one the Release workflow builds', () => {
-  const workflow = fs.readFileSync(path.join(packageDir, '../.github/workflows/release.yml'), 'utf8')
-  const built = [...workflow.matchAll(/- target: (\S+)/g)].map((match) => match[1]).sort()
-  assert.deepEqual(Object.values(targets).sort(), built)
+  const config = fs.readFileSync(path.join(packageDir, '../dist-workspace.toml'), 'utf8')
+  const list = config.match(/^targets = \[([^\]]*)\]/m)[1]
+  const built = [...list.matchAll(/"([^"]+)"/g)].map((match) => match[1])
+  for (const target of Object.values(targets)) assert.ok(built.includes(target), `${target} is not built`)
 })
 
 test('maps platform and architecture to a release target', () => {

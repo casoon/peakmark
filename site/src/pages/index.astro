@@ -26,6 +26,8 @@ import hero from '../../../examples/no-baseline.ansi?raw';
     <Install
       commands={[
         { label: 'npm', command: 'npm install --save-dev peakmark' },
+        { label: 'macOS · Linux', command: "curl --proto '=https' --tlsv1.2 -LsSf https://github.com/casoon/peakmark/releases/latest/download/peakmark-installer.sh | sh" },
+        { label: 'Windows', command: 'powershell -ExecutionPolicy Bypass -c "irm https://github.com/casoon/peakmark/releases/latest/download/peakmark-installer.ps1 | iex"' },
         { label: 'cargo', command: 'cargo install peakmark' },
       ]}
     />

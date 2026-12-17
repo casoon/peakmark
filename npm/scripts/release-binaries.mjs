@@ -1,7 +1,7 @@
 // The binaries of the npm package are built by the Release workflow and
 // attached, as archives, to the GitHub release of the matching version tag.
 //
-//   node scripts/release-binaries.mjs fetch   download the archives and SHA256SUMS
+//   node scripts/release-binaries.mjs fetch   download the archives and sha256.sum
 //                                             of this version into .release/
 //   node scripts/release-binaries.mjs verify  fail unless every archive matches the
 //                                             release checksums and its build
@@ -27,10 +27,11 @@ const { version } = JSON.parse(fs.readFileSync(path.join(packageDir, 'package.js
 const tag = `v${version}`
 const releaseDir = path.join(packageDir, '.release')
 const vendorDir = path.join(packageDir, 'vendor')
-const checksumFile = 'SHA256SUMS'
+const checksumFile = 'sha256.sum'
 const repository = 'casoon/peakmark'
 
-const archiveName = (target) => `peakmark-${version}-${target}.tar.gz`
+// Release archives (built by dist) are named after the target and hold a folder of the same name.
+const archiveName = (target) => `peakmark-${target}.tar.gz`
 
 function fail(message) {
   console.error(`release-binaries: ${message}`)
@@ -45,7 +46,7 @@ function fetchArchives() {
       'release', 'download', tag,
       '--repo', repository,
       '--dir', releaseDir,
-      '--pattern', `peakmark-${version}-*.tar.gz`,
+      '--pattern', 'peakmark-*.tar.gz',
       '--pattern', checksumFile,
     ],
     { stdio: 'inherit' },
@@ -54,7 +55,7 @@ function fetchArchives() {
 
 // Needs `gh` with a token (GH_TOKEN in CI). The attestation proves the archive
 // was built by this repository's workflow; the checksum alone only proves it
-// matches SHA256SUMS, which is attached to the same release.
+// matches sha256.sum, which is attached to the same release.
 function verifyAttestation(file) {
   try {
     execFileSync('gh', ['attestation', 'verify', file, '--repo', repository], { stdio: 'pipe' })
@@ -74,8 +75,9 @@ function verifyAndUnpack() {
       .trim()
       .split('\n')
       .map((line) => {
+        // `<hash> *<file>` in dist's sha256.sum
         const [hash, name] = line.trim().split(/\s+/)
-        return [name, hash]
+        return [name.replace(/^\*/, ''), hash]
       }),
   )
 
@@ -98,7 +100,7 @@ function verifyAndUnpack() {
   for (const target of Object.values(targets)) {
     const unpacked = fs.mkdtempSync(path.join(releaseDir, 'unpack-'))
     execFileSync('tar', ['-xzf', path.join(releaseDir, archiveName(target)), '-C', unpacked])
-    const binary = path.join(unpacked, `peakmark-${version}-${target}`, 'peakmark')
+    const binary = path.join(unpacked, `peakmark-${target}`, 'peakmark')
     if (!fs.existsSync(binary)) fail(`${archiveName(target)} has no peakmark binary`)
     fs.mkdirSync(path.join(vendorDir, target), { recursive: true })
     fs.copyFileSync(binary, path.join(vendorDir, target, 'peakmark'))

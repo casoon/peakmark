@@ -1,7 +1,8 @@
 'use strict'
 // The release targets the package ships, by the platform and architecture Node
-// reports. They are the targets the Release workflow builds; scripts and the
-// launcher read them from here and nowhere else.
+// reports. They are macOS and Linux targets the Release workflow builds
+// (dist-workspace.toml); scripts and the launcher read them from here and
+// nowhere else.
 const targets = {
   'darwin-arm64': 'aarch64-apple-darwin',
   'darwin-x64': 'x86_64-apple-darwin',
