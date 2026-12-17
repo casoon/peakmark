@@ -46,3 +46,7 @@ cast_possible_wrap = "allow"
 # The only `expect`s serialise plain data or write to a `Vec`; they state an
 # invariant and cannot fire, so they get no `# Panics` section.
 missing_panics_doc = "allow"
+
+# The profile dist builds release binaries with.
+[profile.dist]
+inherits = "release"

@@ -2,7 +2,7 @@
 'use strict'
 // Runs the peakmark binary of this platform with the arguments given, and exits
 // with its exit code. The binaries are the ones attached to the GitHub release
-// of this version, checked against its SHA256SUMS and build provenance before
+// of this version, checked against its sha256.sum and build provenance before
 // the package was published.
 const { spawnSync } = require('node:child_process')
 const fs = require('node:fs')

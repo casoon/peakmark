@@ -20,16 +20,32 @@ Documentation: <https://casoon.github.io/peakmark/>
 npm install --save-dev peakmark
 ```
 
-or `cargo install peakmark`. The npm package ships the release binaries for
-macOS and Linux (arm64, x64).
-
-Official binaries come only from the GitHub releases of `casoon/peakmark`,
-built there by the release workflow, never on a developer machine. To verify a
-download by hand, check the hash and the signed build provenance:
+The npm package ships the release binaries for macOS and Linux (arm64, x64).
+Without Node, install the binary on macOS or Linux:
 
 ```bash
-shasum -a 256 -c peakmark-<version>-<target>.tar.gz.sha256
-gh attestation verify peakmark-<version>-<target>.tar.gz --repo casoon/peakmark
+curl --proto '=https' --tlsv1.2 -LsSf https://github.com/casoon/peakmark/releases/latest/download/peakmark-installer.sh | sh
+```
+
+On Windows (x64 and arm64), in PowerShell:
+
+```powershell
+powershell -ExecutionPolicy Bypass -c "irm https://github.com/casoon/peakmark/releases/latest/download/peakmark-installer.ps1 | iex"
+```
+
+Both installers verify the SHA-256 checksum and put `peakmark` into
+`~/.local/bin`, adding that directory to `PATH` if it is missing. Set
+`PEAKMARK_UNMANAGED_INSTALL=<dir>` to install elsewhere without touching
+`PATH`. With Rust: `cargo install peakmark`.
+
+Official binaries come only from the GitHub releases of `casoon/peakmark`,
+built there by the release workflow, never on a developer machine. Each release
+lists the SHA-256 of every file in `sha256.sum` and carries signed build
+provenance. To verify a download by hand:
+
+```bash
+shasum -a 256 -c peakmark-aarch64-apple-darwin.tar.gz.sha256
+gh attestation verify peakmark-aarch64-apple-darwin.tar.gz --repo casoon/peakmark
 ```
 
 Scenarios run in Node.js, so `node` has to be on the `PATH`. A configuration
